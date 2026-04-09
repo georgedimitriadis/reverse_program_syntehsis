@@ -9,7 +9,7 @@ from random import randrange
 import numpy as np
 from numpy.random import shuffle
 
-from data.generators import constants as const
+from structure import constants as const
 from typing import List, Dict, Tuple
 from enum import Enum
 from scipy import ndimage as ndi

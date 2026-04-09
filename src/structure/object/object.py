@@ -1594,13 +1594,13 @@ class Object:
         pixels_to_show = copy(self.actual_pixels)
 
         if save_as is not None:
-            fig, _ = vis.plot_data(pixels_to_show, extent=extent, thin_lines=False)
+            fig, _ = vis.plot_pixels(pixels_to_show, extent=extent, thin_lines=False)
             fig.savefig(save_as)
             plt.close(fig)
         else:
             if show_holes:
                 pixels_to_show[np.where(self.holes > 0)] = 11
-            _, ax = vis.plot_data(pixels_to_show, extent=extent)
+            _, ax = vis.plot_pixels(pixels_to_show, extent=extent)
 
             #TODO: DEAL WITH DIAGONAL SYMMETRIES!!!!
             if symmetries_on:

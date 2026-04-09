@@ -13,7 +13,7 @@ from structure.object.primitives import Primitive, ObjectType, Random, Parallelo
     Pi, InverseCross, Dot, Angle, Diagonal, Steps, Fish, Bolt, Spiral, Tie, Pyramid
 from structure.geometry.basic_geometry import Point, Dimension2D, Surround, Colour
 from structure.object.transformation import ObjectTransformations
-from data.generators import constants as const
+from structure import constants as const
 
 
 class Task:

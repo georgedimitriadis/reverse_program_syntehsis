@@ -7,10 +7,10 @@ from typing import Dict, List, Tuple, Annotated
 import matplotlib.pyplot as plt
 import numpy as np
 
-from data.generators.utils import do_two_objects_overlap
+from structure.utils import do_two_objects_overlap
 from structure.object.object import Object
 from structure.utils import union2d
-from data.generators import constants as const
+from structure import constants as const
 from visualization import visualize_data as vis
 from structure.object.primitives import Primitive, Random, Dot, Predefined
 from structure.geometry.basic_geometry import Point, Dimension2D, Surround, Surround_Percentage, Colour
@@ -651,10 +651,10 @@ class Canvas:
             ymax = self.full_canvas.shape[0] - 0.5
             extent = [xmin, xmax, ymin, ymax]
             if fig_to_add is None:
-                fig, _ = vis.plot_data(self.full_canvas, extent=extent, thin_lines=thin_lines)
+                fig, _ = vis.plot_pixels(self.full_canvas, extent=extent, thin_lines=thin_lines)
             else:
                 ax = fig_to_add.add_subplot(nrows, ncoloumns, index)
-                _ = vis.plot_data(self.full_canvas, extent=extent, axis=ax, thin_lines=thin_lines)
+                _ = vis.plot_pixels(self.full_canvas, extent=extent, axes=ax, thin_lines=thin_lines)
         else:
             xmin = - 0.5
             xmax = self.actual_pixels.shape[1] - 0.5
@@ -662,10 +662,10 @@ class Canvas:
             ymax = self.actual_pixels.shape[0] - 0.5
             extent = [xmin, xmax, ymin, ymax]
             if fig_to_add is None:
-                fig, _ = vis.plot_data(self.actual_pixels, extent=extent, thin_lines=thin_lines)
+                fig, _ = vis.plot_pixels(self.actual_pixels, extent=extent, thin_lines=thin_lines)
             else:
                 ax = fig_to_add.add_subplot(nrows, ncoloumns, index)
-                _ = vis.plot_data(self.actual_pixels, extent=extent, axis=ax, thin_lines=thin_lines)
+                _ = vis.plot_pixels(self.actual_pixels, extent=extent, axes=ax, thin_lines=thin_lines)
 
         if fig_to_add is None and save_as is not None:
             fig.savefig(save_as)
